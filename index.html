@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRC PG Review</title>
+
+  <style>
+    :root{
+      --purple:#4b2384;
+      --yellow:#ffb51b;
+      --dark:#151022;
+      --white:#ffffff;
+      --soft:#fff8ea;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:linear-gradient(135deg,var(--purple),#1b102e);
+      color:var(--white);
+    }
+
+    .container{
+      max-width:950px;
+      margin:auto;
+      padding:22px;
+    }
+
+    .hero{
+      background:#fff;
+      color:var(--dark);
+      border-radius:26px;
+      padding:26px 18px;
+      text-align:center;
+      box-shadow:0 18px 45px rgba(0,0,0,.35);
+    }
+
+    .logo{
+      width:170px;
+      max-width:80%;
+      background:#fff;
+      padding:12px;
+      border-radius:22px;
+      border:4px solid var(--yellow);
+      box-shadow:0 10px 25px rgba(0,0,0,.25);
+      margin-bottom:12px;
+    }
+
+    h1{
+      margin:8px 0 4px;
+      color:var(--purple);
+      font-size:32px;
+    }
+
+    .tagline{
+      color:#6b4a00;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    .sub{
+      color:#555;
+      font-size:15px;
+      line-height:1.5;
+    }
+
+    .notice{
+      margin-top:18px;
+      background:#fff3cd;
+      color:#5c4300;
+      border-radius:16px;
+      padding:12px;
+      font-size:14px;
+    }
+
+    .reviews{
+      margin-top:22px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:16px;
+    }
+
+    .card{
+      background:var(--soft);
+      color:#222;
+      border-radius:20px;
+      padding:18px;
+      border:2px solid var(--yellow);
+      box-shadow:0 10px 25px rgba(0,0,0,.25);
+    }
+
+    .stars{
+      color:#f6a800;
+      font-size:20px;
+      margin-bottom:10px;
+    }
+
+    .review{
+      font-size:15px;
+      line-height:1.5;
+      min-height:96px;
+    }
+
+    .btn{
+      margin-top:15px;
+      width:100%;
+      border:none;
+      border-radius:14px;
+      padding:14px;
+      background:linear-gradient(90deg,var(--yellow),#ffd35c);
+      color:#251500;
+      font-size:15px;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .btn:hover{
+      transform:scale(1.02);
+    }
+
+    .footer{
+      text-align:center;
+      margin:28px 0 10px;
+      color:#fff;
+      font-size:14px;
+      opacity:.95;
+      line-height:1.6;
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:22px;
+      transform:translateX(-50%);
+      background:#111;
+      color:#fff;
+      padding:14px 20px;
+      border-radius:30px;
+      display:none;
+      z-index:999;
+      font-size:14px;
+      box-shadow:0 8px 25px rgba(0,0,0,.35);
+      text-align:center;
+      width:90%;
+      max-width:420px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="hero">
+      <img class="logo" src="./logo.png" alt="KRC PG Logo" />
+
+      <h1>KRC PG</h1>
+      <div class="tagline">India's Largest PG & Hostel Network</div>
+
+      <p class="sub">
+        Apna real experience share kijiye. Review suggestion copy karein,
+        apne words me edit karein aur Google par post karein.
+      </p>
+
+      <div class="notice">
+        ⭐ Please honest review hi post karein. Apne stay experience ke hisab se text edit kar sakte hain.
+      </div>
+    </div>
+
+    <div id="reviews" class="reviews"></div>
+
+    <div class="footer">
+      🏠 KRC PG <br>
+      Comfort • Safety • Peaceful Living
+    </div>
+
+  </div>
+
+  <div id="toast" class="toast">
+    ✅ Review copied successfully. Google Review page open ho raha hai...
+  </div>
+
+<script>
+const GOOGLE_REVIEW_LINK = "https://g.page/r/CUaXtTMJDc1ZEBM/review";
+
+const defaultReviews = [
+  "KRC PG me stay ka experience kaafi achha raha. Rooms clean hain, environment peaceful hai aur basic facilities properly available hain.",
+  "Working professionals ke liye KRC PG ek good option hai. WiFi, food aur safe environment ka arrangement achha laga.",
+  "Location convenient hai aur daily needs nearby mil jati hain. Overall stay comfortable raha.",
+  "Room clean tha aur housekeeping regular thi. Staff ka behaviour bhi helpful laga.",
+  "KRC PG ka environment peaceful hai, study aur work dono ke liye suitable laga.",
+  "Food home-like feel deta hai aur basic facilities properly available hain.",
+  "Safety ke point of view se PG achha laga. CCTV aur secure environment available hai.",
+  "Budget ke hisab se facilities kaafi achhi hain. Students aur working professionals ke liye useful place hai.",
+  "Stay comfortable raha. Room, food, WiFi aur location sab satisfactory laga.",
+  "KRC PG me overall experience positive raha. Clean rooms aur peaceful environment mila.",
+  "Mansarovar side me PG dhoondh rahe ho to KRC PG consider kar sakte ho.",
+  "Staff cooperative hai aur facilities properly maintained hain.",
+  "Room ka setup comfortable hai aur work-from-room ke liye environment bhi achha hai.",
+  "Daily routine ke liye food, laundry aur WiFi jaise facilities helpful hain.",
+  "Safe aur clean PG chahiye to KRC PG ek good choice hai.",
+  "KRC PG me rehkar ghar jaisa feel aaya. Food aur environment dono achhe lage.",
+  "Students ke liye study friendly atmosphere hai. Room clean aur comfortable tha.",
+  "Office ke baad peaceful jagah chahiye hoti hai, KRC PG me wo comfort mila.",
+  "Facilities jaise WiFi, RO water, laundry aur housekeeping helpful hain.",
+  "KRC PG ka location advantage achha hai. Transport aur daily needs easily available hain.",
+  "Yahan ka environment calm aur positive hai. Long stay ke liye suitable laga.",
+  "Rooms well maintained hain aur staff response bhi good raha.",
+  "Affordable budget me decent facilities milti hain. Overall value for money.",
+  "PG ka food simple aur home-like hai. Daily routine me kaafi help hoti hai.",
+  "Cleanliness aur safety dono ka dhyan rakha jata hai.",
+  "Working professionals ke liye peaceful room aur WiFi important hote hain, yahan dono mile.",
+  "KRC PG me stay smooth raha. Facilities aur location dono convenient hain.",
+  "Room comfortable tha aur environment friendly laga.",
+  "Yahan stay karke positive experience raha. Recommended for students and job professionals.",
+  "KRC PG Jaipur me accommodation ka experience achha raha. Comfort, safety aur facilities ka balance good hai."
+];
+
+let reviews = JSON.parse(localStorage.getItem("krc_reviews_order")) || defaultReviews;
+
+function renderReviews(){
+  const box = document.getElementById("reviews");
+  box.innerHTML = "";
+
+  reviews.forEach((text, index)=>{
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <div class="stars">★★★★★</div>
+      <div class="review">${text}</div>
+      <button class="btn" onclick="copyReview(${index})">
+        📋 Copy Review & Open Google
+      </button>
+    `;
+
+    box.appendChild(card);
+  });
+}
+
+function copyReview(index){
+  const selectedReview = reviews[index];
+
+  navigator.clipboard.writeText(selectedReview).then(()=>{
+    const selected = reviews.splice(index, 1)[0];
+    reviews.push(selected);
+    localStorage.setItem("krc_reviews_order", JSON.stringify(reviews));
+
+    renderReviews();
+
+    const toast = document.getElementById("toast");
+    toast.style.display = "block";
+
+    setTimeout(()=>{
+      toast.style.display = "none";
+      window.open(GOOGLE_REVIEW_LINK, "_blank");
+    }, 1200);
+  }).catch(()=>{
+    alert("Copy failed. Please manually copy review.");
+  });
+}
+
+renderReviews();
+</script>
+
+</body>
+</html>
